@@ -16,7 +16,6 @@ export const protect = async (req , res , next) => {
         if (!user) {
             return errorHandler(401 , "Unauthorized access" , res)
         }
-        console.log("User is in protect middleware : ",user)
         req.user = user
         next()
     } catch (error) {
